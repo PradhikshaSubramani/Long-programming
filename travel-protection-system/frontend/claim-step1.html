@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <meta charset="UTF-8">
+    <title>Claim Step 1</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+<div class="navbar">
+
+    <a href="splash.html">
+        Splash
+    </a>
+
+    <a href="coverage.html">
+        Coverage
+    </a>
+
+    <a href="emergency.html">
+        Emergency
+    </a>
+
+    <a href="claim-step1.html">
+        Claim
+    </a>
+
+</div>
+
+<div class="header">
+
+<span class="back-arrow"
+      onclick="goEmergency()">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+</span>
+
+    File a Claim
+
+</div>
+
+<div class="container">
+
+    <label>
+
+        <i class="fa-solid fa-file icon"></i>
+
+        Incident Type
+
+    </label>
+
+    <select id="incidentType">
+
+        <option>Flight Delay</option>
+
+        <option>Medical Emergency</option>
+
+        <option>Lost Baggage</option>
+
+    </select>
+
+    <label>
+
+        <i class="fa-solid fa-upload icon"></i>
+
+        Upload Document
+
+    </label>
+
+    <input type="file" id="document">
+
+    <button
+            onclick="goNext()"
+            class="primary-btn">
+
+        Continue →
+        <!-- Arrow symbol fixed -->
+
+    </button>
+
+</div>
+
+<script>
+
+    function goEmergency() {
+        window.location.href =
+            "emergency.html";
+    }
+
+    function goNext() {
+
+        const claim = {
+
+            userEmail:
+                localStorage.getItem(
+                    "userEmail"
+                ),
+
+            incidentType:
+            document.getElementById(
+                "incidentType"
+            ).value,
+
+            document:
+            document.getElementById(
+                "document"
+            ).value
+
+        };
+
+        fetch(
+            "http://localhost:8080/claims/create",
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type":
+                        "application/json"
+                },
+
+                body: JSON.stringify(claim)
+
+            })
+
+            .then(response => response.json())
+
+            .then(data => {
+
+                localStorage.setItem(
+                    "claimId",
+                    data.id
+                );
+
+                window.location.href =
+                    "file-details.html";
+
+            })
+
+            .catch(error => {
+
+                alert(
+                    "Error saving claim"
+                );
+
+            });
+
+    }
+
+</script>
+
+</body>
+</html>

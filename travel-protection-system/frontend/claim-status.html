@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Claim Status</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+    <a href="splash.html">
+        Splash
+    </a>
+
+    <a href="coverage.html">
+        Coverage
+    </a>
+
+    <a href="emergency.html">
+        Emergency
+    </a>
+
+    <a href="claim-step1.html">
+        Claim
+    </a>
+
+</div>
+
+<div class="header">
+
+<span class="back-arrow"
+      onclick="goHome()">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+</span>
+
+    Claim Status
+
+</div>
+
+<div class="container">
+
+    <button
+            onclick="loadClaims()"
+            class="primary-btn">
+
+        Load Claims
+
+    </button>
+
+    <table
+            border="1"
+            width="100%"
+            style="margin-top:20px;">
+
+        <thead>
+
+        <tr>
+
+            <th>ID</th>
+
+            <th>Incident</th>
+
+            <th>Date</th>
+            <th>Status</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody id="claimTable">
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<script>
+
+    function goHome() {
+
+        window.location.href =
+            "home.html";
+
+    }
+
+    function loadClaims() {
+
+        fetch(
+            "http://localhost:8080/claims/all"
+        )
+
+            .then(response =>
+                response.json()
+            )
+
+            .then(data => {
+
+                let table =
+                    document.getElementById(
+                        "claimTable"
+                    );
+
+                table.innerHTML = "";
+
+                data.forEach(claim => {
+
+                    table.innerHTML +=
+
+                        "<tr>" +
+
+                        "<td>" +
+                        claim.id +
+                        "</td>" +
+
+                        "<td>" +
+                        claim.incidentType +
+                        "</td>" +
+
+                        "<td>" +
+                        claim.createdDate +
+                        "</td>" +
+                        "<td>" +
+                        claim.status +
+                        "</td>" +
+
+
+                        "</tr>";
+
+                });
+
+            })
+
+            .catch(error => {
+
+                alert(
+                    "Error loading claims"
+                );
+
+            });
+
+    }
+
+</script>
+
+</body>
+</html>

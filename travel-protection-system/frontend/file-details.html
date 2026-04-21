@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <meta charset="UTF-8">
+    <title>File Details</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+<div class="navbar">
+
+    <a href="splash.html">
+        Splash
+    </a>
+
+    <a href="coverage.html">
+        Coverage
+    </a>
+
+    <a href="emergency.html">
+        Emergency
+    </a>
+
+    <a href="claim-step1.html">
+        Claim
+    </a>
+
+</div>
+
+<div class="header">
+
+<span class="back-arrow"
+      onclick="goBack()">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+</span>
+
+    Fill Details
+
+</div>
+
+<div class="container">
+
+    <input
+            type="number"
+            id="amount"
+            placeholder="Claim Amount">
+
+    <input
+            type="date"
+            id="date">
+
+    <input
+            type="text"
+            id="location"
+            placeholder="Location">
+
+    <button
+            onclick="goNext()"
+            class="primary-btn">
+
+        Continue →
+        <!-- Arrow symbol fixed -->
+
+    </button>
+
+</div>
+
+<script>
+
+    function goBack() {
+
+        window.location.href =
+            "claim-step1.html";
+
+    }
+
+    function goNext() {
+
+        const details = {
+
+            claimId:
+                localStorage.getItem(
+                    "claimId"
+                ),
+
+            amount:
+            document.getElementById(
+                "amount"
+            ).value,
+
+            incidentDate:
+            document.getElementById(
+                "date"
+            ).value,
+
+            location:
+            document.getElementById(
+                "location"
+            ).value
+
+        };
+
+        fetch(
+            "http://localhost:8080/claims/details",
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type":
+                        "application/json"
+                },
+
+                body: JSON.stringify(details)
+
+            })
+
+            .then(response => response.json())
+
+            .then(data => {
+
+                window.location.href =
+                    "payment.html";
+
+            });
+
+    }
+
+</script>
+
+</body>
+</html>

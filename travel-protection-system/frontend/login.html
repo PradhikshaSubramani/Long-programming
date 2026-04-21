@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Login</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-green-100">
+
+<div class="flex justify-center items-center h-screen">
+
+    <div class="bg-white p-8 rounded shadow w-96">
+
+        <h2 class="text-xl font-bold mb-4 text-center">
+
+            User Login
+
+        </h2>
+
+        <form id="loginForm">
+
+            <input
+                    type="email"
+                    id="email"
+                    placeholder="Email"
+                    class="border p-2 w-full mb-3"
+                    required
+            >
+
+            <input
+                    type="password"
+                    id="password"
+                    placeholder="Password"
+                    class="border p-2 w-full mb-3"
+                    required
+            >
+
+            <button
+                    type="submit"
+                    class="bg-green-600 text-white p-2 w-full rounded"
+            >
+
+                Login
+
+            </button>
+            Don't have an account?
+            <a href="register.html" style="color: blue; text-decoration: underline; cursor: pointer;">
+                Register
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="js/script.js"></script>
+<script>
+
+    const loginForm =
+        document.getElementById("loginForm");
+
+    if (loginForm) {
+
+        loginForm.addEventListener(
+            "submit",
+            function(e){
+
+                e.preventDefault();
+
+                const user = {
+
+                    email:
+                    document.getElementById("email").value,
+
+                    password:
+                    document.getElementById("password").value
+
+                };
+
+                fetch(
+                    "http://localhost:8080/users/login",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify(user)
+
+                    })
+
+                    .then(response => response.text())
+
+                    .then(data => {
+
+                        if (data === "Login Success") {
+
+                            alert("Login Successful");
+                            localStorage.setItem(
+                                "userEmail",
+                                document.getElementById("email").value
+                            );
+
+                            window.location.href =
+                                "splash.html";
+
+                        }
+                        else {
+
+                            alert(
+                                "Invalid Email or Password"
+                            );
+
+                        }
+
+                    });
+
+            });
+
+    }
+
+</script>
+</body>
+</html>

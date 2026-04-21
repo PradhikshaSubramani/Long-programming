@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Flight Delay</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+<div class="navbar">
+
+    <a href="splash.html">
+        Splash
+    </a>
+
+    <a href="coverage.html">
+        Coverage
+    </a>
+
+    <a href="emergency.html">
+        Emergency
+    </a>
+
+    <a href="claim-step1.html">
+        Claim
+    </a>
+
+</div>
+
+<div class="header">
+
+<span class="back-arrow"
+      onclick="goCoverage()">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+</span>
+
+    Flight Delay
+
+</div>
+
+<div class="container">
+
+    <div class="card">
+
+        <i class="fa-solid fa-clock icon"></i>
+
+        Delay compensation available
+
+    </div>
+
+    <button
+            onclick="goEmergency()"
+            class="emergency-btn">
+
+        Emergency Help
+
+    </button>
+
+</div>
+
+<script>
+
+    function goCoverage() {
+        window.location.href =
+            "coverage.html";
+    }
+
+    function goEmergency() {
+        window.location.href =
+            "emergency.html";
+    }
+
+</script>
+
+</body>
+</html>

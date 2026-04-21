@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Home</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- NAVIGATION MENU -->
+
+<div class="navbar">
+
+    <a href="splash.html">
+        Splash
+    </a>
+
+    <a href="coverage.html">
+        Coverage
+    </a>
+
+    <a href="emergency.html">
+        Emergency
+    </a>
+
+    <a href="claim-step1.html">
+        Claim
+    </a>
+
+</div>
+
+<!-- HEADER -->
+
+<div class="header">
+
+<span class="back-arrow"
+      onclick="goSplash()">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+</span>
+
+    Home
+
+</div>
+
+<!-- CONTENT -->
+
+<div class="container">
+
+    <div class="card">
+
+        <i class="fa-solid fa-shield-halved icon"></i>
+
+        You are protected
+
+    </div>
+
+    <!-- VIEW COVERAGE -->
+
+    <button
+            onclick="goCoverage()"
+            class="primary-btn">
+
+        View My Coverage
+
+    </button>
+
+    <br><br>
+
+    <!-- EMERGENCY -->
+
+    <button
+            onclick="goEmergency()"
+            class="emergency-btn">
+
+        Emergency Help
+
+    </button>
+
+    <br><br>
+
+    <!-- FILE CLAIM -->
+
+    <button
+            onclick="goClaim()"
+            class="primary-btn">
+
+        File a Claim
+
+    </button>
+
+    <br><br>
+
+    <!-- NEW CLAIM STATUS BUTTON (ADDED) -->
+
+    <button
+            onclick="goStatus()"
+            class="primary-btn">
+
+        View Claim Status
+
+    </button>
+
+</div>
+
+<script>
+
+    function goSplash() {
+
+        window.location.href =
+            "splash.html";
+
+    }
+
+    function goCoverage() {
+
+        window.location.href =
+            "coverage.html";
+
+    }
+
+    function goEmergency() {
+
+        window.location.href =
+            "emergency.html";
+
+    }
+
+    function goClaim() {
+
+        window.location.href =
+            "claim-step1.html";
+
+    }
+
+    /* NEW FUNCTION ADDED */
+
+    function goStatus() {
+
+        window.location.href =
+            "claim-status.html";
+
+    }
+
+</script>
+
+</body>
+</html>

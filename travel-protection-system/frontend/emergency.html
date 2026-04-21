@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Emergency</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+<div class="navbar">
+
+    <a href="splash.html">
+        Splash
+    </a>
+
+    <a href="coverage.html">
+        Coverage
+    </a>
+
+    <a href="emergency.html">
+        Emergency
+    </a>
+
+    <a href="claim-step1.html">
+        Claim
+    </a>
+
+</div>
+
+<div class="header">
+
+<span class="back-arrow"
+      onclick="goHome()">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+</span>
+
+    Emergency Help
+
+</div>
+
+<div class="container">
+
+    <div class="card">
+
+        <i class="fa-solid fa-phone icon"></i>
+
+        Call Support
+
+    </div>
+
+    <div class="card">
+
+        <i class="fa-solid fa-hospital icon"></i>
+
+        Find Hospital
+
+    </div>
+
+    <button
+            onclick="startClaim()"
+            class="primary-btn">
+
+        Start Claim
+
+    </button>
+
+</div>
+
+<script>
+
+    function goHome() {
+
+        window.location.href =
+            "home.html";
+
+    }
+
+    function startClaim() {
+
+        window.location.href =
+            "claim-step1.html";
+
+    }
+
+</script>
+
+</body>
+</html>

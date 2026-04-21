@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Payment</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+<div class="navbar">
+
+    <a href="splash.html">
+        Splash
+    </a>
+
+    <a href="coverage.html">
+        Coverage
+    </a>
+
+    <a href="emergency.html">
+        Emergency
+    </a>
+
+    <a href="claim-step1.html">
+        Claim
+    </a>
+
+</div>
+
+<div class="header">
+
+<span class="back-arrow"
+      onclick="goBack()">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+</span>
+
+    Get Payment
+
+</div>
+
+<div class="container">
+
+    <input
+            type="text"
+            id="bank"
+            placeholder="Bank Name">
+
+    <input
+            type="text"
+            id="account"
+            placeholder="Account Number">
+
+    <input
+            type="text"
+            id="routing"
+            placeholder="IFSC Code">
+
+    <button
+            onclick="submitClaim()"
+            class="primary-btn">
+
+        Submit Claim
+
+    </button>
+
+</div>
+
+<script>
+
+    function goBack() {
+
+        window.location.href =
+            "file-details.html";
+
+    }
+
+    function submitClaim() {
+
+        const payment = {
+
+            claimId:
+                localStorage.getItem(
+                    "claimId"
+                ),
+
+            bankName:
+            document.getElementById(
+                "bank"
+            ).value,
+
+            accountNumber:
+            document.getElementById(
+                "account"
+            ).value,
+
+            routingNumber:
+            document.getElementById(
+                "routing"
+            ).value
+
+        };
+
+        fetch(
+            "http://localhost:8080/claims/payment",
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type":
+                        "application/json"
+                },
+
+                body: JSON.stringify(payment)
+
+            })
+
+            .then(response => response.json())
+
+            .then(data => {
+
+                localStorage.removeItem(
+                    "claimId"
+                );
+
+                window.location.href =
+                    "success.html";
+
+            });
+
+    }
+
+</script>
+
+</body>
+</html>

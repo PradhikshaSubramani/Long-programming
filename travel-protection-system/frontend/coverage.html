@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Coverage</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+<div class="navbar">
+
+    <a href="splash.html">
+        Splash
+    </a>
+
+    <a href="coverage.html">
+        Coverage
+    </a>
+
+    <a href="emergency.html">
+        Emergency
+    </a>
+
+    <a href="claim-step1.html">
+        Claim
+    </a>
+
+</div>
+
+<div class="header">
+
+<span class="back-arrow"
+      onclick="goHome()">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+</span>
+
+    Coverage Summary
+
+</div>
+
+<div class="container">
+
+    <div class="card"
+         onclick="goMedical()">
+
+        <i class="fa-solid fa-hospital icon"></i>
+
+        Medical Emergency
+
+    </div>
+
+    <div class="card"
+         onclick="goFlight()">
+
+        <i class="fa-solid fa-plane-departure icon"></i>
+
+        Flight Delay
+
+    </div>
+
+    <div class="card"
+         onclick="goBaggage()">
+
+        <i class="fa-solid fa-suitcase icon"></i>
+
+        Lost Baggage
+
+    </div>
+
+    <button
+            onclick="goEmergency()"
+            class="emergency-btn">
+
+        Need Emergency Help
+
+    </button>
+
+</div>
+
+<script>
+
+    function goHome() {
+        window.location.href =
+            "home.html";
+    }
+
+    function goMedical() {
+        window.location.href =
+            "medical.html";
+    }
+
+    function goFlight() {
+        window.location.href =
+            "flight-delay.html";
+    }
+
+    function goBaggage() {
+        window.location.href =
+            "lost-baggage.html";
+    }
+
+    function goEmergency() {
+        window.location.href =
+            "emergency.html";
+    }
+
+</script>
+
+</body>
+</html>
